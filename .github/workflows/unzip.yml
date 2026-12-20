@@ -1,0 +1,23 @@
+name: Auto Unzip Assets
+on:
+  push:
+    paths:
+      - 'SUPER_CARDS_Official_Assets_Pack.zip'
+      - '.github/workflows/unzip.yml'
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip pack into assets folder
+        run: |
+          mkdir -p assets
+          unzip -o SUPER_CARDS_Official_Assets_Pack.zip -d assets
+          rm -f SUPER_CARDS_Official_Assets_Pack.zip
+          git config user.name "Super Cards Bot"
+          git config user.email "bot@supercards.local"
+          git add -A
+          git commit -m "Extract 300 official Castle Crush assets" || exit 0
+          git push
